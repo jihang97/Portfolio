@@ -105,8 +105,9 @@
         var wrap = h('div', 'jb-kpis');
         items.forEach(function (it) {
             var k = h('div', 'jb-kpi' + (it.real ? ' is-real' : ''));
-            var v = h('div', 'v', String(it.v));
-            v.appendChild(h('small', null, it.u));
+            var none = !it.real && it.v === 0;
+            var v = h('div', 'v', none ? '없음' : String(it.v));
+            if (!none) v.appendChild(h('small', null, it.u));
             k.appendChild(v);
             k.appendChild(h('div', 'l', it.l));
             k.appendChild(h('div', 's', it.real ? '포트폴리오 실제 값' : (D.sample ? '샘플' : '직접 입력')));
@@ -352,21 +353,23 @@
         s1.appendChild(kpis(stats));
         root.appendChild(s1);
 
+        function has(a) { return a && a.length > 0; }
+
         var s2 = section('지원 현황 분석');
         var g2 = h('div', 'jb-grid');
         g2.appendChild(funnel());
-        g2.appendChild(monthly());
-        g2.appendChild(donut());
-        g2.appendChild(table());
+        if (has(D.monthly)) g2.appendChild(monthly());
+        if (has(D.roles)) g2.appendChild(donut());
+        if (has(D.applications)) g2.appendChild(table());
         s2.appendChild(g2);
         root.appendChild(s2);
 
         var s3 = section('준비 과정');
         var g3 = h('div', 'jb-grid');
         g3.appendChild(docLine(stats));
-        g3.appendChild(skills());
-        g3.appendChild(heat());
-        g3.appendChild(todo());
+        if (has(D.skills)) g3.appendChild(skills());
+        if (has(D.weeks)) g3.appendChild(heat());
+        if (has(D.todo)) g3.appendChild(todo());
         s3.appendChild(g3);
         root.appendChild(s3);
     }
