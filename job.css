@@ -140,11 +140,6 @@
     color: var(--text-body);
 }
 
-.jb-kpi .s {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
 /* 퍼널 */
 .jb-funnel {
     display: grid;

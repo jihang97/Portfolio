@@ -110,7 +110,6 @@
             if (!none) v.appendChild(h('small', null, it.u));
             k.appendChild(v);
             k.appendChild(h('div', 'l', it.l));
-            k.appendChild(h('div', 's', it.real ? '포트폴리오 실제 값' : (D.sample ? '샘플' : '직접 입력')));
             wrap.appendChild(k);
         });
         return wrap;
