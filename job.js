@@ -375,6 +375,29 @@
         if (has(D.todo)) g3.appendChild(todo());
         s3.appendChild(g3);
         root.appendChild(s3);
+
+        root.appendChild(reportSection());
+    }
+
+    function reportSection() {
+        var sec = section('보고서');
+        var c = h('div', 'card');
+        var head = h('div', 'card-header');
+        head.appendChild(h('span', 'card-title', '취업활동 현황 보고서'));
+        head.appendChild(h('span', 'card-period', '2026.12.09'));
+        c.appendChild(head);
+        c.appendChild(h('p', 'card-subtitle', '구분: 현황 정리 | 기준일 2026.12.09'));
+        var ul = h('ul');
+        ['지원 현황, 실무 경험, 준비 자료를 사실 기준으로 정리',
+         '지원 1건 기준이라 비율 지표를 해석하기 어렵다는 점을 함께 명시'].forEach(function (t) {
+            ul.appendChild(h('li', null, t));
+        });
+        c.appendChild(ul);
+        var a = h('a', 'card-link', '보고서 보기 →');
+        a.href = 'job-report.html';
+        c.appendChild(a);
+        sec.appendChild(c);
+        return sec;
     }
 
     setView(fromHash(), false);
