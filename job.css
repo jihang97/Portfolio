@@ -101,6 +101,10 @@
     margin-bottom: 16px;
 }
 
+.jb-card.no-cap h3 {
+    margin-bottom: 16px;
+}
+
 .jb-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

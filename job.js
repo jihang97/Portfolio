@@ -30,7 +30,11 @@
     function card(title, caption) {
         var c = h('div', 'jb-card');
         c.appendChild(h('h3', null, title));
-        c.appendChild(h('p', 'jb-cap', caption));
+        if (caption) {
+            c.appendChild(h('p', 'jb-cap', caption));
+        } else {
+            c.className += ' no-cap';
+        }
         return c;
     }
 
@@ -116,7 +120,7 @@
     }
 
     function funnel() {
-        var c = card('지원 퍼널', '% 는 이전 단계 대비 비율');
+        var c = card('지원 퍼널');
         var list = h('div', 'jb-funnel');
         var max = D.funnel[0].value || 1;
         D.funnel.forEach(function (st, i) {
@@ -200,7 +204,7 @@
     }
 
     function docLine(stats) {
-        var c = card('기획·분석 문서 누적', '포트폴리오에 추가한 문서 수 (실제 값)');
+        var c = card('기획·분석 문서 누적');
         var d = stats.docs;
         if (!d.length) {
             c.appendChild(h('p', 'jb-cap', '문서가 없습니다.'));
