@@ -8,28 +8,28 @@
     <style>
         :root {
             color-scheme: light dark;
-            --bg-color: #f7f5f0;
-            --card-bg: #ffffff;
-            --accent-color: #4338ca;
-            --accent-soft: rgba(67, 56, 202, 0.08);
-            --accent-line: rgba(67, 56, 202, 0.22);
-            --text-color: #1a1a1a;
-            --text-body: #3d3d3a;
-            --text-muted: #6b6b66;
-            --border-color: #e4e0d6;
+            --bg-color: #fbfaf7;
+            --card-bg: #fbfaf7;
+            --accent-color: #2f5d46;
+            --accent-soft: rgba(47, 93, 70, 0.08);
+            --accent-line: rgba(47, 93, 70, 0.3);
+            --text-color: #1c1c1a;
+            --text-body: #3a3a37;
+            --text-muted: #76756e;
+            --border-color: #dedcd3;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-color: #0e0f13;
-                --card-bg: #16181f;
-                --accent-color: #a5b4fc;
-                --accent-soft: rgba(165, 180, 252, 0.1);
-                --accent-line: rgba(165, 180, 252, 0.3);
-                --text-color: #ecebe6;
-                --text-body: #c9c8c2;
-                --text-muted: #9a9a93;
-                --border-color: #2c2f3a;
+                --bg-color: #161615;
+                --card-bg: #161615;
+                --accent-color: #9cc4ab;
+                --accent-soft: rgba(156, 196, 171, 0.1);
+                --accent-line: rgba(156, 196, 171, 0.3);
+                --text-color: #e9e7e1;
+                --text-body: #c8c6bf;
+                --text-muted: #8f8e87;
+                --border-color: #302f2c;
             }
         }
 
@@ -43,108 +43,83 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            line-height: 1.65;
+            line-height: 1.7;
             padding: 0 24px;
         }
 
         .container {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 64px 0 48px;
+            padding: 72px 0 56px;
         }
 
         .layout {
             display: grid;
-            grid-template-columns: 260px minmax(0, 1fr);
-            gap: 64px;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 72px;
             align-items: start;
         }
 
         /* Header (left profile panel) */
         header {
             position: sticky;
-            top: 64px;
+            top: 72px;
         }
 
         header h1 {
-            font-size: 2.6rem;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 16px;
+            font-size: 2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 14px;
             color: var(--text-color);
-        }
-
-        header h1::after {
-            content: '';
-            display: block;
-            width: 40px;
-            height: 4px;
-            margin-top: 16px;
-            border-radius: 2px;
-            background-color: var(--accent-color);
         }
 
         header .tagline {
             color: var(--text-body);
-            font-size: 1.05rem;
-            font-weight: 600;
-            line-height: 1.55;
+            font-size: 0.98rem;
+            line-height: 1.6;
             word-break: keep-all;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         header .contact {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             word-break: break-all;
         }
 
         header .contact a {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
+            color: var(--text-body);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         header .contact a:hover {
-            text-decoration: underline;
+            color: var(--accent-color);
         }
 
         /* Sections */
         section {
-            margin-bottom: 48px;
+            margin-bottom: 52px;
         }
 
         .section-title {
-            font-size: 0.85rem;
+            font-size: 1rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--accent-color);
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
+            color: var(--text-color);
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--text-color);
         }
 
-        .section-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background-color: var(--border-color);
-        }
-
-        /* Cards */
+        /* Entries */
         .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 22px 24px;
-            margin-bottom: 16px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .card:hover {
-            border-color: var(--accent-line);
-            transform: translateY(-2px);
+        .card:last-child {
+            border-bottom: 0;
         }
 
         .card-header {
@@ -152,44 +127,42 @@
             justify-content: space-between;
             align-items: baseline;
             flex-wrap: wrap;
-            gap: 4px 16px;
-            margin-bottom: 6px;
+            gap: 2px 16px;
+            margin-bottom: 4px;
         }
 
         .card-title {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            letter-spacing: -0.01em;
         }
 
         .card-period {
             color: var(--text-muted);
             font-size: 0.85rem;
-            font-weight: 500;
             font-variant-numeric: tabular-nums;
         }
 
         .card-subtitle {
             color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-bottom: 14px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
 
         .badge-group {
             display: flex;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
         }
 
         .badge {
-            background-color: var(--accent-soft);
-            color: var(--accent-color);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 5px 14px;
-            border: 1px solid var(--accent-line);
-            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .badge + .badge::before {
+            content: "/";
+            margin: 0 8px;
+            color: var(--border-color);
         }
 
         /* Bullet lists */
@@ -200,8 +173,8 @@
 
         ul li {
             position: relative;
-            padding-left: 16px;
-            margin-bottom: 6px;
+            padding-left: 18px;
+            margin-bottom: 4px;
             color: var(--text-body);
             font-size: 0.95rem;
         }
@@ -211,33 +184,29 @@
         }
 
         ul li::before {
-            content: "";
+            content: "–";
             position: absolute;
             left: 0;
-            top: 0.72em;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--accent-color);
-            opacity: 0.6;
+            top: 0;
+            color: var(--text-muted);
         }
 
         .card-link {
             display: inline-block;
-            margin-top: 14px;
-            color: var(--accent-color);
+            margin-top: 12px;
+            color: var(--text-color);
             font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .card-link:hover {
-            text-decoration: underline;
+            color: var(--accent-color);
         }
 
         /* Footer */
         footer {
-            padding: 24px 0 0;
+            padding: 20px 0 0;
             color: var(--text-muted);
             font-size: 0.82rem;
             border-top: 1px solid var(--border-color);
@@ -251,7 +220,7 @@
 
             .layout {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 36px;
             }
 
             header {
@@ -262,20 +231,6 @@
         @media (max-width: 480px) {
             body {
                 padding: 0 16px;
-            }
-
-            .card {
-                padding: 18px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .card {
-                transition: none;
-            }
-
-            .card:hover {
-                transform: none;
             }
         }
     </style>
